@@ -170,7 +170,7 @@ export default function App() {
               <a 
                 key={item.name} 
                 href={item.href}
-                className="hover:text-amber-500 transition-colors duration-300"
+                className={`transition-colors duration-300 ${darkMode ? 'hover:text-amber-400' : 'hover:text-amber-600'}`}
               >
                 {item.name}
               </a>
@@ -212,7 +212,7 @@ export default function App() {
                   key={item.name}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="hover:text-amber-500 transition-colors py-1 border-b border-slate-800/20"
+                  className={`py-1 border-b transition-colors ${darkMode ? 'border-slate-800/40 hover:text-amber-400' : 'border-slate-200 hover:text-amber-600'}`}
                 >
                   {item.name}
                 </a>
@@ -226,14 +226,13 @@ export default function App() {
       <section id="home" className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div className="min-w-0">
-            {/* ANIMATED BADGE */}
             <span className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-xs font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20 mb-6 animate-pulse hover:scale-105 transition-transform duration-300 cursor-pointer">
               <Sparkles className="w-3.5 h-3.5 shrink-0" /> <span className="truncate">LUXURY & PERFORMANCE RENTALS</span>
             </span>
             <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black leading-tight mb-6 tracking-tight break-words">
               Drive The <span className="bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 bg-clip-text text-transparent">Extraordinary.</span>
             </h1>
-            <p className="text-sm sm:text-base text-slate-400 mb-8 max-w-xl leading-relaxed break-words">
+            <p className={`text-sm sm:text-base mb-8 max-w-xl leading-relaxed break-words ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
               Unrivaled performance, dynamic pricing calculations, and zero hidden fees. Experience seamless booking for high-end luxury vehicles.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
@@ -248,7 +247,7 @@ export default function App() {
               <a 
                 href="#about-us" 
                 className={`px-6 py-3.5 sm:px-8 sm:py-4 border rounded-xl font-bold transition-all duration-300 transform hover:-translate-y-1 active:scale-95 text-center text-sm sm:text-base ${
-                  darkMode ? 'border-slate-800 hover:border-amber-500 hover:bg-slate-900' : 'border-slate-300 hover:border-amber-500 hover:bg-slate-100'
+                  darkMode ? 'border-slate-800 hover:border-amber-500 hover:bg-slate-900 text-slate-200' : 'border-slate-300 hover:border-amber-500 hover:bg-white text-slate-800'
                 }`}
               >
                 Discover Story
@@ -261,37 +260,37 @@ export default function App() {
             <img 
               src={selectedVehicle.image} 
               alt="Luxury Vehicle" 
-              className="relative rounded-2xl sm:rounded-3xl object-cover w-full h-[260px] sm:h-[380px] lg:h-[420px] shadow-2xl border border-slate-800 transition-all duration-700"
+              className={`relative rounded-2xl sm:rounded-3xl object-cover w-full h-[260px] sm:h-[380px] lg:h-[420px] shadow-2xl border transition-all duration-700 ${darkMode ? 'border-slate-800' : 'border-slate-200'}`}
             />
           </div>
         </div>
       </section>
 
       {/* ABOUT US SECTION */}
-      <section id="about-us" className={`py-16 sm:py-24 px-4 sm:px-6 ${darkMode ? 'bg-slate-900/50' : 'bg-slate-100/70'} border-y ${darkMode ? 'border-slate-800/80' : 'border-slate-200'}`}>
+      <section id="about-us" className={`py-16 sm:py-24 px-4 sm:px-6 ${darkMode ? 'bg-slate-900/50 border-slate-800/80' : 'bg-slate-100 border-slate-200'} border-y`}>
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              <div className={`p-4 sm:p-6 rounded-2xl border transition-all duration-300 hover:border-amber-500/50 hover:scale-[1.02] ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+              <div className={`p-4 sm:p-6 rounded-2xl border transition-all duration-300 hover:border-amber-500/50 hover:scale-[1.02] ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
                 <Trophy className="w-6 h-6 sm:w-8 sm:h-8 text-amber-500 mb-2 sm:mb-3" />
                 <h3 className="text-2xl sm:text-3xl font-black mb-1">10+ Years</h3>
-                <p className="text-[10px] sm:text-xs text-slate-400">Pioneering High-End Luxury Mobility</p>
+                <p className={`text-[10px] sm:text-xs ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>Pioneering High-End Luxury Mobility</p>
               </div>
-              <div className={`p-4 sm:p-6 rounded-2xl border transition-all duration-300 hover:border-amber-500/50 hover:scale-[1.02] ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+              <div className={`p-4 sm:p-6 rounded-2xl border transition-all duration-300 hover:border-amber-500/50 hover:scale-[1.02] ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
                 <Users className="w-6 h-6 sm:w-8 sm:h-8 text-amber-500 mb-2 sm:mb-3" />
                 <h3 className="text-2xl sm:text-3xl font-black mb-1">50,000+</h3>
-                <p className="text-[10px] sm:text-xs text-slate-400">Satisfied Clients Worldwide</p>
+                <p className={`text-[10px] sm:text-xs ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>Satisfied Clients Worldwide</p>
               </div>
-              <div className={`p-4 sm:p-6 rounded-2xl border transition-all duration-300 hover:border-amber-500/50 hover:scale-[1.02] ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+              <div className={`p-4 sm:p-6 rounded-2xl border transition-all duration-300 hover:border-amber-500/50 hover:scale-[1.02] ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
                 <Shield className="w-6 h-6 sm:w-8 sm:h-8 text-amber-500 mb-2 sm:mb-3" />
                 <h3 className="text-2xl sm:text-3xl font-black mb-1">100%</h3>
-                <p className="text-[10px] sm:text-xs text-slate-400">Comprehensive Vehicle Protection</p>
+                <p className={`text-[10px] sm:text-xs ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>Comprehensive Vehicle Protection</p>
               </div>
-              <div className={`p-4 sm:p-6 rounded-2xl border transition-all duration-300 hover:border-amber-500/50 hover:scale-[1.02] ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+              <div className={`p-4 sm:p-6 rounded-2xl border transition-all duration-300 hover:border-amber-500/50 hover:scale-[1.02] ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
                 <Car className="w-6 h-6 sm:w-8 sm:h-8 text-amber-500 mb-2 sm:mb-3" />
                 <h3 className="text-2xl sm:text-3xl font-black mb-1">150+ Fleet</h3>
-                <p className="text-[10px] sm:text-xs text-slate-400">Exotic & Performance Models</p>
+                <p className={`text-[10px] sm:text-xs ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>Exotic & Performance Models</p>
               </div>
             </div>
 
@@ -300,10 +299,10 @@ export default function App() {
                 ABOUT VELOCITY
               </span>
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black mb-4 sm:mb-6 leading-tight break-words">Redefining Premium Auto Mobility</h2>
-              <p className="text-xs sm:text-base text-slate-400 mb-4 sm:mb-6 leading-relaxed break-words">
+              <p className={`text-xs sm:text-base mb-4 sm:mb-6 leading-relaxed break-words ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
                 Founded with a passion for automotive excellence, Velocity provides seamless access to the world’s finest luxury sedans, exotic sports cars, and high-performance SUVs.
               </p>
-              <p className="text-xs sm:text-base text-slate-400 mb-6 sm:mb-8 leading-relaxed break-words">
+              <p className={`text-xs sm:text-base mb-6 sm:mb-8 leading-relaxed break-words ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
                 Whether you need a statement vehicle for an executive trip, a weekend getaway, or a special occasion, our fleet ensures safety and style.
               </p>
               <a href="#fleet" className="inline-flex items-center gap-2 text-amber-500 font-bold hover:gap-3 transition-all duration-300 text-sm">
@@ -322,7 +321,7 @@ export default function App() {
             EXOTIC FLEET
           </span>
           <h2 className="text-2xl sm:text-4xl font-black mb-3 sm:mb-4">Choose Your Driving Experience</h2>
-          <p className="text-xs sm:text-base text-slate-400">Every vehicle in our fleet is white-glove inspected and detailed prior to delivery.</p>
+          <p className={`text-xs sm:text-base ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>Every vehicle in our fleet is white-glove inspected and detailed prior to delivery.</p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -330,7 +329,7 @@ export default function App() {
             <div 
               key={car.id} 
               className={`rounded-2xl sm:rounded-3xl border overflow-hidden group transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${
-                darkMode ? 'bg-slate-900/70 border-slate-800 hover:border-slate-700' : 'bg-white border-slate-200 shadow-lg'
+                darkMode ? 'bg-slate-900/70 border-slate-800 hover:border-slate-700' : 'bg-white border-slate-200 shadow-md'
               }`}
             >
               <div className="relative h-48 sm:h-56 overflow-hidden">
@@ -347,17 +346,17 @@ export default function App() {
               <div className="p-5 sm:p-6">
                 <h3 className="text-base sm:text-lg font-bold mb-4 line-clamp-1">{car.name}</h3>
                 
-                <div className="grid grid-cols-3 gap-2 py-3 border-y border-slate-800 text-[10px] sm:text-xs mb-6 text-slate-400">
+                <div className={`grid grid-cols-3 gap-2 py-3 border-y text-[10px] sm:text-xs mb-6 ${darkMode ? 'border-slate-800 text-slate-400' : 'border-slate-200 text-slate-600'}`}>
                   <div>
-                    <span className="block font-bold text-slate-200">{car.hp}</span>
+                    <span className={`block font-bold ${darkMode ? 'text-slate-200' : 'text-slate-900'}`}>{car.hp}</span>
                     Power
                   </div>
                   <div>
-                    <span className="block font-bold text-slate-200">{car.speed}</span>
+                    <span className={`block font-bold ${darkMode ? 'text-slate-200' : 'text-slate-900'}`}>{car.speed}</span>
                     Accel
                   </div>
                   <div>
-                    <span className="block font-bold text-slate-200">{car.trans}</span>
+                    <span className={`block font-bold ${darkMode ? 'text-slate-200' : 'text-slate-900'}`}>{car.trans}</span>
                     Gearbox
                   </div>
                 </div>
@@ -382,7 +381,7 @@ export default function App() {
             <Calculator className="w-3.5 h-3.5 animate-bounce" /> Live Dynamic Estimator
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold mb-3 sm:mb-4">Interactive Reservation Engine</h2>
-          <p className="text-xs sm:text-base text-slate-400">Customize your itinerary, extras, and calculate your total instantly.</p>
+          <p className={`text-xs sm:text-base ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>Customize your itinerary, extras, and calculate your total instantly.</p>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-6 sm:gap-8 items-start">
@@ -402,11 +401,11 @@ export default function App() {
                     className={`p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border text-left transition-all duration-300 transform active:scale-95 ${
                       isSelected
                         ? 'border-amber-500 bg-amber-500/10 ring-2 ring-amber-500/40'
-                        : darkMode ? 'border-slate-800 bg-slate-950/60 hover:border-slate-700' : 'border-slate-200 bg-slate-50'
+                        : darkMode ? 'border-slate-800 bg-slate-950/60 hover:border-slate-700' : 'border-slate-200 bg-slate-50 hover:border-slate-300'
                     }`}
                   >
                     <div className="font-bold text-xs sm:text-sm mb-1 truncate">{v.name.split('(')[0]}</div>
-                    <div className="text-amber-500 font-extrabold text-base sm:text-lg">${v.rate}<span className="text-[10px] text-slate-400 font-normal">/day</span></div>
+                    <div className="text-amber-500 font-extrabold text-base sm:text-lg">${v.rate}<span className={`text-[10px] font-normal ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>/day</span></div>
                   </button>
                 );
               })}
@@ -417,21 +416,21 @@ export default function App() {
             </h3>
             <div className="grid sm:grid-cols-2 gap-4 mb-8">
               <div>
-                <label className="block text-xs font-semibold mb-2 text-slate-400">Pick-up Date</label>
+                <label className={`block text-xs font-semibold mb-2 ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>Pick-up Date</label>
                 <input 
                   type="date" 
                   value={pickupDate}
                   onChange={(e) => setPickupDate(e.target.value)}
-                  className={`w-full p-3 rounded-xl border outline-none text-xs sm:text-sm ${darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-300'}`} 
+                  className={`w-full p-3 rounded-xl border outline-none text-xs sm:text-sm ${darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'}`} 
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold mb-2 text-slate-400">Return Date</label>
+                <label className={`block text-xs font-semibold mb-2 ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>Return Date</label>
                 <input 
                   type="date" 
                   value={returnDate}
                   onChange={(e) => setReturnDate(e.target.value)}
-                  className={`w-full p-3 rounded-xl border outline-none text-xs sm:text-sm ${darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-300'}`} 
+                  className={`w-full p-3 rounded-xl border outline-none text-xs sm:text-sm ${darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'}`} 
                 />
               </div>
             </div>
@@ -453,7 +452,7 @@ export default function App() {
                     }`}
                   >
                     <div className={`w-4 h-4 sm:w-5 sm:h-5 rounded-md border mt-0.5 flex items-center justify-center shrink-0 transition-all ${
-                      isSelected ? 'bg-amber-500 border-amber-500 text-slate-950' : 'border-slate-600'
+                      isSelected ? 'bg-amber-500 border-amber-500 text-slate-950' : 'border-slate-400'
                     }`}>
                       {isSelected && <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />}
                     </div>
@@ -462,7 +461,7 @@ export default function App() {
                         <span className="font-bold text-xs sm:text-sm truncate">{extra.name}</span>
                         <span className="text-amber-500 font-bold text-[10px] sm:text-xs shrink-0">+${extra.pricePerDay}/d</span>
                       </div>
-                      <p className="text-[10px] sm:text-xs text-slate-400 break-words">{extra.description}</p>
+                      <p className={`text-[10px] sm:text-xs break-words ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>{extra.description}</p>
                     </div>
                   </div>
                 );
@@ -472,30 +471,30 @@ export default function App() {
 
           {/* SIDEBAR SUMMARY */}
           <div className={`p-6 sm:p-8 rounded-2xl sm:rounded-3xl border shadow-2xl sticky top-24 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
-            <h3 className="text-lg sm:text-xl font-extrabold mb-6 pb-4 border-b border-slate-800 flex items-center justify-between">
+            <h3 className={`text-lg sm:text-xl font-extrabold mb-6 pb-4 border-b flex items-center justify-between ${darkMode ? 'border-slate-800' : 'border-slate-200'}`}>
               <span>Price Breakdown</span>
               <span className="text-[10px] sm:text-xs font-bold px-2.5 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded-full animate-pulse">{daysCount} Day(s)</span>
             </h3>
 
             <div className="space-y-3 text-xs sm:text-sm mb-6">
-              <div className="flex justify-between text-slate-400 gap-2">
+              <div className={`flex justify-between gap-2 ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
                 <span className="truncate">{selectedVehicle.name.split('(')[0]} (${selectedVehicle.rate} × {daysCount}d)</span>
-                <span className="font-bold text-slate-200 shrink-0">${baseVehicleCost}</span>
+                <span className={`font-bold shrink-0 ${darkMode ? 'text-slate-200' : 'text-slate-900'}`}>${baseVehicleCost}</span>
               </div>
 
               {selectedExtras.map(id => {
                 const item = EXTRAS_OPTIONS.find(e => e.id === id);
                 if (!item) return null;
                 return (
-                  <div key={id} className="flex justify-between text-slate-400 text-[10px] sm:text-xs gap-2">
+                  <div key={id} className={`flex justify-between text-[10px] sm:text-xs gap-2 ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
                     <span className="truncate">{item.name} (${item.pricePerDay} × {daysCount}d)</span>
-                    <span className="font-medium text-slate-200 shrink-0">${item.pricePerDay * daysCount}</span>
+                    <span className={`font-medium shrink-0 ${darkMode ? 'text-slate-200' : 'text-slate-900'}`}>${item.pricePerDay * daysCount}</span>
                   </div>
                 );
               })}
 
               {appliedDiscount > 0 && (
-                <div className="flex justify-between text-emerald-400 text-xs font-bold pt-2 border-t border-slate-800">
+                <div className={`flex justify-between text-emerald-500 text-xs font-bold pt-2 border-t ${darkMode ? 'border-slate-800' : 'border-slate-200'}`}>
                   <span>Promo Discount (25%)</span>
                   <span>-${discountAmount.toFixed(2)}</span>
                 </div>
@@ -508,18 +507,20 @@ export default function App() {
                 placeholder="Code (VELOCITY25)" 
                 value={promoCode}
                 onChange={(e) => setPromoCode(e.target.value)}
-                className={`p-2.5 sm:p-3 rounded-xl border w-full text-xs outline-none ${darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-300'}`}
+                className={`p-2.5 sm:p-3 rounded-xl border w-full text-xs outline-none ${darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'}`}
               />
               <button 
                 type="submit" 
-                className="px-4 py-2.5 sm:py-3 bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold rounded-xl transition-all duration-300 shrink-0"
+                className={`px-4 py-2.5 sm:py-3 active:scale-95 text-xs font-bold rounded-xl transition-all duration-300 shrink-0 ${
+                  darkMode ? 'bg-slate-800 hover:bg-slate-700 text-white' : 'bg-slate-200 hover:bg-slate-300 text-slate-900'
+                }`}
               >
                 Apply
               </button>
             </form>
 
-            <div className="pt-4 border-t border-slate-800 mb-6">
-              <div className="text-[10px] sm:text-xs text-slate-400 mb-1">Estimated Total Cost</div>
+            <div className={`pt-4 border-t mb-6 ${darkMode ? 'border-slate-800' : 'border-slate-200'}`}>
+              <div className={`text-[10px] sm:text-xs mb-1 ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>Estimated Total Cost</div>
               <div className="text-3xl sm:text-4xl font-black text-amber-500">${finalTotal.toFixed(2)}</div>
             </div>
 
@@ -535,14 +536,14 @@ export default function App() {
       </section>
 
       {/* REVIEWS SECTION */}
-      <section id="reviews" className={`py-16 sm:py-24 px-4 sm:px-6 ${darkMode ? 'bg-slate-900/40' : 'bg-slate-100/60'} border-y ${darkMode ? 'border-slate-800/80' : 'border-slate-200'}`}>
+      <section id="reviews" className={`py-16 sm:py-24 px-4 sm:px-6 ${darkMode ? 'bg-slate-900/40 border-slate-800/80' : 'bg-slate-100/70 border-slate-200'} border-y`}>
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
             <span className="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/10 text-amber-500 border border-amber-500/20 mb-3 hover:scale-105 transition-transform duration-300">
               CLIENT EXPERIENCE
             </span>
             <h2 className="text-2xl sm:text-4xl font-black mb-3 sm:mb-4">What Drivers Say</h2>
-            <p className="text-xs sm:text-base text-slate-400">Read authentic reviews from executives, travelers, and automotive enthusiasts.</p>
+            <p className={`text-xs sm:text-base ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>Read authentic reviews from executives, travelers, and automotive enthusiasts.</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
@@ -575,10 +576,10 @@ export default function App() {
                     <Star key={idx} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-500" />
                   ))}
                 </div>
-                <p className="text-xs sm:text-sm text-slate-300 mb-6 leading-relaxed italic">"{review.comment}"</p>
+                <p className={`text-xs sm:text-sm mb-6 leading-relaxed italic ${darkMode ? 'text-slate-300' : 'text-slate-700'}`}>"{review.comment}"</p>
                 <div>
                   <div className="font-bold text-xs sm:text-sm">{review.name}</div>
-                  <div className="text-[10px] sm:text-xs text-slate-500">{review.role}</div>
+                  <div className={`text-[10px] sm:text-xs ${darkMode ? 'text-slate-500' : 'text-slate-500'}`}>{review.role}</div>
                 </div>
               </div>
             ))}
@@ -593,7 +594,7 @@ export default function App() {
             COMMON QUESTIONS
           </span>
           <h2 className="text-2xl sm:text-4xl font-black mb-3 sm:mb-4">Frequently Asked Questions</h2>
-          <p className="text-xs sm:text-base text-slate-400">Everything you need to know about our reservation process.</p>
+          <p className={`text-xs sm:text-base ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>Everything you need to know about our reservation process.</p>
         </div>
 
         <div className="space-y-3 sm:space-y-4">
@@ -614,7 +615,7 @@ export default function App() {
                   <ChevronDown className={`w-4 h-4 sm:w-5 sm:h-5 text-amber-500 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
                 {isOpen && (
-                  <div className="px-4 pb-4 sm:px-6 sm:pb-6 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/50 pt-3 sm:pt-4 break-words">
+                  <div className={`px-4 pb-4 sm:px-6 sm:pb-6 text-xs sm:text-sm leading-relaxed border-t pt-3 sm:pt-4 break-words ${darkMode ? 'text-slate-400 border-slate-800/50' : 'text-slate-600 border-slate-100'}`}>
                     {faq.a}
                   </div>
                 )}
@@ -624,7 +625,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* FULL EXPANDED FOOTER */}
+      {/* FOOTER */}
       <footer className={`border-t ${darkMode ? 'bg-slate-950 border-slate-800/80 text-slate-400' : 'bg-slate-900 text-slate-300 border-slate-800'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 mb-12 sm:mb-16">
@@ -636,7 +637,7 @@ export default function App() {
                 </div>
                 <span className="text-xl font-black text-white tracking-wider">VELOCITY</span>
               </a>
-              <p className="text-xs sm:text-sm leading-relaxed mb-6 max-w-sm">
+              <p className="text-xs sm:text-sm leading-relaxed mb-6 max-w-sm text-slate-400">
                 Velocity is the luxury automotive platform designed for seamless exotic car rentals, transparent rates, and white-glove driver support.
               </p>
               <div className="flex flex-wrap gap-2">
@@ -650,7 +651,7 @@ export default function App() {
 
             <div>
               <h4 className="text-white font-bold text-xs sm:text-sm mb-3 sm:mb-4">Quick Links</h4>
-              <ul className="space-y-2 text-xs">
+              <ul className="space-y-2 text-xs text-slate-400">
                 {navLinks.map((link) => (
                   <li key={link.name}><a href={link.href} className="hover:text-amber-400 transition-colors">{link.name}</a></li>
                 ))}
@@ -659,7 +660,7 @@ export default function App() {
 
             <div>
               <h4 className="text-white font-bold text-xs sm:text-sm mb-3 sm:mb-4">Contact Info</h4>
-              <ul className="space-y-2.5 text-xs">
+              <ul className="space-y-2.5 text-xs text-slate-400">
                 <li className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                   <span className="break-words">100 Velocity Way, Beverly Hills, CA</span>
@@ -677,7 +678,7 @@ export default function App() {
 
             <div>
               <h4 className="text-white font-bold text-xs sm:text-sm mb-3 sm:mb-4">VIP Club Newsletter</h4>
-              <p className="text-[10px] sm:text-xs mb-3">Subscribe for private event invites & promo codes.</p>
+              <p className="text-[10px] sm:text-xs mb-3 text-slate-400">Subscribe for private event invites & promo codes.</p>
               <form onSubmit={(e) => { e.preventDefault(); alert('Subscribed to VIP Newsletter!'); }} className="space-y-2">
                 <div className="relative">
                   <input 
@@ -695,7 +696,7 @@ export default function App() {
 
           </div>
 
-          <div className="pt-6 sm:pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] sm:text-xs">
+          <div className="pt-6 sm:pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] sm:text-xs text-slate-400">
             <p>© 2026 VELOCITY Rentals Inc. All rights reserved.</p>
             <div className="flex gap-4 sm:gap-6">
               <span className="hover:text-amber-400 cursor-pointer transition-colors">Privacy Policy</span>
